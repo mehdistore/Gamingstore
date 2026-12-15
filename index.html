@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجر الألعاب | حسابات فري فاير، بيس، روبلوكس وشحن الألعاب</title>
+<meta name="description" content="بيع وشراء حسابات فري فاير و بيس و روبلوكس وشحن جميع الألعاب بأسعار مناسبة. تصفح العروض وتواصل معنا مباشرة عبر واتساب.">
+<meta name="keywords" content="حسابات فري فاير, حسابات بيس, حسابات روبلوكس, شحن ألعاب, شحن جواهر فري فاير, روبوكس">
+<meta property="og:title" content="متجر الألعاب - حسابات وشحن">
+<meta property="og:description" content="حسابات فري فاير وبيس وروبلوكس وشحن جميع الألعاب.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"متجر الألعاب","inLanguage":"ar"}</script>
+<style>
+:root{--bg:#0f1220;--card:#1a1f36;--tx:#eef0ff;--mut:#9aa3c7;--ac:#7c5cff;--ok:#22c55e;--no:#ef4444}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+header{padding:28px 16px;text-align:center;background:linear-gradient(135deg,#2a1b6e,#0f1220)}
+header h1{margin:0 0 6px;font-size:28px}header p{margin:0;color:var(--mut)}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card.sec{cursor:pointer}.card.sec:hover{outline:2px solid var(--ac)}
+.card img{width:100%;height:160px;object-fit:cover;background:#252b4d}
+.card .b{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font-size:12px;color:var(--mut)}.price{font-size:20px;font-weight:700;color:var(--ok)}.sold{color:var(--no);font-weight:700}
+input,select,textarea,.btn{font:inherit;border-radius:10px;border:1px solid #2d3458;background:var(--card);color:var(--tx);padding:10px 14px}
+.btn{background:var(--ac);border:0;cursor:pointer;text-align:center;text-decoration:none;color:#fff;display:inline-block}
+.btn.gr{background:#2d3458}.btn.rd{background:var(--no)}
+footer{text-align:center;color:var(--mut);padding:24px;font-size:13px}
+#admin{display:none;background:#14182e;border:2px solid var(--ac);border-radius:14px;padding:14px;margin-bottom:16px}
+#admin details{margin:8px 0}#admin summary{cursor:pointer;font-weight:700;padding:6px 0}
+#admin form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+#admin textarea{grid-column:1/-1;min-height:70px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.mini{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #2d3458;font-size:14px}
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center}
+#modal div{background:var(--card);padding:20px;border-radius:14px;display:flex;flex-direction:column;gap:10px;width:280px}
+</style>
+</head>
+<body>
+<button class="btn" id="adminBtn" style="position:fixed;top:10px;left:10px;z-index:5;box-shadow:0 2px 10px #000a">🔑 دخول الأدمين</button>
+<header><h1 id="siteName"></h1><p id="tagline"></p></header>
+<div class="wrap">
+<section id="admin">
+ <h3>لوحة الأدمين</h3>
+ <h4 style="margin:18px 0 4px;color:var(--ac)">إعدادات الموقع</h4>
+  <form id="fs"><input id="s_name" placeholder="اسم الموقع"><input id="s_tag" placeholder="الجملة تحت الاسم"><input id="s_wa" placeholder="رقم واتساب (212600000000)"><label class="tag">لون الموقع <input id="s_color" type="color" value="#7c5cff"></label><input id="s_key" type="password" placeholder="مفتاح جديد (اختياري)"><button class="btn">حفظ</button></form><hr style="border:0;border-top:1px solid #2d3458">
+ <h4 style="margin:18px 0 4px;color:var(--ac)">الأقسام (فري فاير، بيس...)</h4>
+  <form id="fc"><input id="c_name" placeholder="اسم القسم" required><input id="c_desc" placeholder="وصف قصير"><input id="c_img" type="hidden"><button type="button" class="btn gr" id="c_up">رفع صورة القسم</button><span class="tag" id="c_ok"></span><button class="btn" id="c_save">إضافة قسم</button></form><div id="lc"></div><hr style="border:0;border-top:1px solid #2d3458">
+ <h4 style="margin:18px 0 4px;color:var(--ac)">المنتجات</h4>
+  <form id="fp"><select id="p_sec"></select><input id="p_title" placeholder="العنوان" required><input id="p_price" placeholder="الثمن" required><input id="p_level" placeholder="المستوى / تفاصيل"><select id="p_status"><option value="available">متوفر</option><option value="sold">مباع</option></select><input id="p_img" type="hidden"><button type="button" class="btn gr" id="p_up">رفع صورة المنتج</button><span class="tag" id="p_ok"></span><textarea id="p_desc" placeholder="الوصف"></textarea><button class="btn" id="p_save">إضافة منتج</button></form><div id="lp"></div><hr style="border:0;border-top:1px solid #2d3458">
+ <div class="row"><button class="btn" id="dl">تحميل الموقع المحدّث (index.html)</button><button class="btn gr" id="logout">خروج</button></div>
+ <p class="tag">بعد أي تعديل: اضغط «تحميل الموقع المحدّث» ثم بدّل به index.html في GitHub (Commit) باش يبان للجميع.</p>
+</section>
+<div id="top"></div>
+<div class="grid" id="grid"></div>
+<noscript>المرجو تفعيل JavaScript لعرض المنتجات.</noscript>
+</div>
+<footer>© <span id="yr"></span> <span id="fn"></span> — <a href="#" id="adminLink" style="color:var(--mut)">دخول</a></footer>
+<div id="modal"><div><b>مفتاح الأدمين</b><input type="password" id="key"><button class="btn" id="ok">دخول</button><button class="btn gr" id="cancel">إلغاء</button></div></div>
+<script>
+const DEF_HASH="1b61848d14305ccfbcb47c2b6ff08c6cdb18ad04c75370f3851b6461b9eaa090";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let D,cur=null,adm=false,editP=null,editS=null;
+function sha256js(str){const m=new TextEncoder().encode(str),l=m.length,n=((l+9+63)>>6)<<4,w=new Uint32Array(n);
+for(let i=0;i<l;i++)w[i>>2]|=m[i]<<(24-(i%4)*8);w[l>>2]|=0x80<<(24-(l%4)*8);w[n-1]=l*8;
+const pr=c=>{const o=[];for(let i=2;o.length<c;i++){let p=1;for(let j=2;j*j<=i;j++)if(i%j==0){p=0;break}if(p)o.push(i)}return o};
+const K=pr(64).map(x=>(Math.cbrt(x)%1*4294967296)|0);let H=pr(8).map(x=>(Math.sqrt(x)%1*4294967296)|0);
+const r=(x,k)=>(x>>>k)|(x<<(32-k));
+for(let o=0;o<n;o+=16){const W=[];for(let i=0;i<16;i++)W[i]=w[o+i]|0;
+for(let i=16;i<64;i++){const a=W[i-15],b=W[i-2];W[i]=(W[i-16]+(r(a,7)^r(a,18)^(a>>>3))+W[i-7]+(r(b,17)^r(b,19)^(b>>>10)))|0}
+let [a,b,c,d,e,f,g,h]=H;
+for(let i=0;i<64;i++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+W[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}
+H=[H[0]+a|0,H[1]+b|0,H[2]+c|0,H[3]+d|0,H[4]+e|0,H[5]+f|0,H[6]+g|0,H[7]+h|0]}
+return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("")}
+async function sha(t){if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}return sha256js(t)}
+const EMBED={
+ "settings": {
+  "siteName": "متجر الألعاب",
+  "tagline": "حسابات فري فاير • بيس • روبلوكس • شحن جميع الألعاب",
+  "whatsapp": "212600000000",
+  "adminHash": "1b61848d14305ccfbcb47c2b6ff08c6cdb18ad04c75370f3851b6461b9eaa090",
+  "color": "#7c5cff"
+ },
+ "sections": [
+  {
+   "id": "ff",
+   "name": "حسابات فري فاير",
+   "desc": "حسابات فري فاير بمستويات وسكينات مختلفة",
+   "img": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22360%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ff6a00%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235a1700%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M320%2055%20C352%20100%20396%20122%20396%20175%20C396%20225%20360%20258%20320%20258%20C280%20258%20244%20228%20244%20182%20C244%20145%20270%20130%20282%2098%20C298%20122%20308%20108%20320%2055%20Z%22%20fill%3D%22%23ffb000%22/%3E%3Cpath%20d%3D%22M320%20125%20C338%20152%20362%20164%20362%20195%20C362%20224%20342%20244%20320%20244%20C298%20244%20278%20226%20278%20200%20C278%20178%20295%20170%20302%20152%20C310%20165%20316%20150%20320%20125%20Z%22%20fill%3D%22%23fff3b0%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22320%22%20font-family%3D%22Arial%22%20font-size%3D%2244%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%20text-anchor%3D%22middle%22%3EFREE%20FIRE%3C/text%3E%3C/svg%3E"
+  },
+  {
+   "id": "pes",
+   "name": "حسابات بيس",
+   "desc": "حسابات بيس / eFootball",
+   "img": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22360%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230a7d3b%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2304200f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22160%22%20r%3D%2282%22%20fill%3D%22%23fff%22%20stroke%3D%22%23111%22%20stroke-width%3D%226%22/%3E%3Cline%20x1%3D%22320.0%22%20y1%3D%22130.0%22%20x2%3D%22320.0%22%20y2%3D%2282.0%22%20stroke%3D%22%23111%22%20stroke-width%3D%225%22/%3E%3Cline%20x1%3D%22348.5%22%20y1%3D%22150.7%22%20x2%3D%22394.2%22%20y2%3D%22135.9%22%20stroke%3D%22%23111%22%20stroke-width%3D%225%22/%3E%3Cline%20x1%3D%22337.6%22%20y1%3D%22184.3%22%20x2%3D%22365.8%22%20y2%3D%22223.1%22%20stroke%3D%22%23111%22%20stroke-width%3D%225%22/%3E%3Cline%20x1%3D%22302.4%22%20y1%3D%22184.3%22%20x2%3D%22274.2%22%20y2%3D%22223.1%22%20stroke%3D%22%23111%22%20stroke-width%3D%225%22/%3E%3Cline%20x1%3D%22291.5%22%20y1%3D%22150.7%22%20x2%3D%22245.8%22%20y2%3D%22135.9%22%20stroke%3D%22%23111%22%20stroke-width%3D%225%22/%3E%3Cpolygon%20points%3D%22320.0%2C130.0%20348.5%2C150.7%20337.6%2C184.3%20302.4%2C184.3%20291.5%2C150.7%22%20fill%3D%22%23111%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22320%22%20font-family%3D%22Arial%22%20font-size%3D%2244%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%20text-anchor%3D%22middle%22%3EPES%3C/text%3E%3C/svg%3E"
+  },
+  {
+   "id": "rb",
+   "name": "حسابات روبلوكس",
+   "desc": "حسابات روبلوكس مع روبوكس وعناصر",
+   "img": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22360%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e11d48%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233b0a18%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22url%28%23g%29%22/%3E%3Cg%20transform%3D%22rotate%2815%20320%20160%29%22%3E%3Crect%20x%3D%22255%22%20y%3D%2295%22%20width%3D%22130%22%20height%3D%22130%22%20rx%3D%2214%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22298%22%20y%3D%22138%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%224%22%20fill%3D%22%23e11d48%22/%3E%3C/g%3E%3Ctext%20x%3D%22320%22%20y%3D%22320%22%20font-family%3D%22Arial%22%20font-size%3D%2244%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%20text-anchor%3D%22middle%22%3EROBLOX%3C/text%3E%3C/svg%3E"
+  },
+  {
+   "id": "ch",
+   "name": "شحن الألعاب",
+   "desc": "شحن جواهر وعملات جميع الألعاب",
+   "img": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22360%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237c5cff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b1250%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpolygon%20points%3D%22320%2C70%20395%2C130%20320%2C250%20245%2C130%22%20fill%3D%22%2322d3ee%22/%3E%3Cpolygon%20points%3D%22320%2C70%20395%2C130%20245%2C130%22%20fill%3D%22%23a5f3fc%22/%3E%3Cpolygon%20points%3D%22320%2C250%20320%2C130%20395%2C130%22%20fill%3D%22%230891b2%22/%3E%3Cpath%20d%3D%22M338%20140%20L300%20190%20L324%20190%20L308%20235%20L352%20175%20L328%20175%20Z%22%20fill%3D%22%23fde047%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22320%22%20font-family%3D%22Arial%22%20font-size%3D%2244%22%20font-weight%3D%22bold%22%20fill%3D%22white%22%20text-anchor%3D%22middle%22%3ETOP%20UP%3C/text%3E%3C/svg%3E"
+  }
+ ],
+ "products": [
+  {
+   "id": 1,
+   "sec": "ff",
+   "title": "حساب فري فاير مستوى 60",
+   "price": "300 درهم",
+   "level": "مستوى 60",
+   "status": "available",
+   "desc": "مثال للتعديل أو الحذف.",
+   "img": ""
+  },
+  {
+   "id": 2,
+   "sec": "ch",
+   "title": "شحن 1080 جوهرة فري فاير",
+   "price": "90 درهم",
+   "level": "",
+   "status": "available",
+   "desc": "شحن سريع عبر ID.",
+   "img": ""
+  }
+ ]
+};
+D=JSON.parse(JSON.stringify(EMBED));
+function pick(cb){const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=()=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.75))};im.src=r.result};r.readAsDataURL(i.files[0])};i.click()}
+async function load(){
+ try{const r=await fetch("data.json?"+Date.now());if(r.ok)D=await r.json()}catch(e){}
+ if(sessionStorage.getItem("adm")==="1"){adm=true;try{const d=localStorage.getItem("draft");if(d)D=JSON.parse(d)}catch(e){}
+  const s=D.settings;$("s_name").value=s.siteName||"";$("s_tag").value=s.tagline||"";$("s_wa").value=s.whatsapp||"";$("s_color").value=s.color||"#7c5cff"}
+ render()}
+function save(){try{localStorage.setItem("draft",JSON.stringify(D))}catch(e){alert("الصور كبار بزاف، نقص منهم")}render()}
+function render(){
+ if(D.settings.color)document.documentElement.style.setProperty("--ac",D.settings.color);
+ $("adminBtn").style.display=adm?"none":"block";
+ const s=D.settings;$("siteName").textContent=s.siteName||"";$("fn").textContent=s.siteName||"";$("tagline").textContent=s.tagline||"";$("yr").textContent=new Date().getFullYear();
+ if(!cur){$("top").innerHTML="";
+  $("grid").innerHTML=D.sections.map(c=>`<article class="card sec" data-s="${esc(c.id)}"><img src="${esc(c.img)}" alt="${esc(c.name)}"><div class="b"><h3 style="margin:0">${esc(c.name)}</h3><span class="tag">${esc(c.desc)}</span><span class="tag">${D.products.filter(p=>p.sec===c.id).length} منتج</span></div></article>`).join("");
+  $("grid").querySelectorAll("[data-s]").forEach(e=>e.onclick=()=>{cur=e.dataset.s;render();scrollTo(0,0)});
+ }else{
+  const c=D.sections.find(x=>x.id===cur)||{name:""};
+  $("top").innerHTML=`<p><button class="btn gr" id="back">← رجوع للأقسام</button></p><h2>${esc(c.name)}</h2>`;
+  $("back").onclick=()=>{cur=null;render()};
+  const L=D.products.filter(p=>p.sec===cur);
+  $("grid").innerHTML=L.length?L.map(i=>{const m=encodeURIComponent(`سلام، بغيت: ${i.title} (${i.price})`);
+   return `<article class="card">${i.img?`<img loading="lazy" src="${esc(i.img)}" alt="${esc(i.title)}">`:"<img alt=''>"}<div class="b"><span class="tag">${esc(i.level)}</span><h3 style="margin:0">${esc(i.title)}</h3><span class="tag">${esc(i.desc)}</span><span class="price">${esc(i.price)}</span>${i.status==="sold"?'<span class="sold">مباع</span>':`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(s.whatsapp)}?text=${m}">اطلب عبر واتساب</a>`}</div></article>`}).join(""):'<p class="tag">لا توجد منتجات حاليا.</p>';
+ }
+ $("admin").style.display=adm?"block":"none";if(!adm)return;
+ const v=$("p_sec").value;$("p_sec").innerHTML=D.sections.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");if(v)$("p_sec").value=v;
+ $("lc").innerHTML=D.sections.map(c=>`<div class="mini"><span>${esc(c.name)}</span><span><button class="btn gr" data-ce="${esc(c.id)}">تعديل</button> <button class="btn rd" data-cd="${esc(c.id)}">حذف</button></span></div>`).join("");
+ $("lp").innerHTML=D.products.map(p=>`<div class="mini"><span>${esc(p.title)} — ${esc(p.price)} (${p.status==="sold"?"مباع":"متوفر"})</span><span><button class="btn gr" data-pe="${p.id}">تعديل</button> <button class="btn rd" data-pd="${p.id}">حذف</button></span></div>`).join("");
+ $("lc").querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>{if(confirm("حذف القسم وكل منتجاته؟")){D.sections=D.sections.filter(x=>x.id!==b.dataset.cd);D.products=D.products.filter(x=>x.sec!==b.dataset.cd);cur=null;save()}});
+ $("lc").querySelectorAll("[data-ce]").forEach(b=>b.onclick=()=>{const c=D.sections.find(x=>x.id===b.dataset.ce);editS=c.id;$("c_name").value=c.name;$("c_desc").value=c.desc;$("c_img").value=c.img;$("c_ok").textContent="✓ صورة موجودة";$("c_save").textContent="حفظ التعديل"});
+ $("lp").querySelectorAll("[data-pd]").forEach(b=>b.onclick=()=>{if(confirm("حذف؟")){D.products=D.products.filter(x=>x.id!=b.dataset.pd);save()}});
+ $("lp").querySelectorAll("[data-pe]").forEach(b=>b.onclick=()=>{const p=D.products.find(x=>x.id==b.dataset.pe);editP=p.id;$("p_sec").value=p.sec;$("p_title").value=p.title;$("p_price").value=p.price;$("p_level").value=p.level||"";$("p_status").value=p.status;$("p_desc").value=p.desc||"";$("p_img").value=p.img||"";$("p_ok").textContent=p.img?"✓ صورة موجودة":"";$("p_save").textContent="حفظ التعديل"});
+}
+$("c_up").onclick=()=>pick(d=>{$("c_img").value=d;$("c_ok").textContent="✓ تم اختيار الصورة"});
+$("p_up").onclick=()=>pick(d=>{$("p_img").value=d;$("p_ok").textContent="✓ تم اختيار الصورة"});
+$("fc").onsubmit=e=>{e.preventDefault();const o={id:editS||"s"+Date.now(),name:$("c_name").value,desc:$("c_desc").value,img:$("c_img").value};
+ if(editS)D.sections=D.sections.map(x=>x.id===editS?o:x);else D.sections.push(o);editS=null;$("c_save").textContent="إضافة قسم";$("c_ok").textContent="";e.target.reset();$("c_img").value="";save()};
+$("fp").onsubmit=e=>{e.preventDefault();const o={id:editP||Date.now(),sec:$("p_sec").value,title:$("p_title").value,price:$("p_price").value,level:$("p_level").value,status:$("p_status").value,desc:$("p_desc").value,img:$("p_img").value};
+ if(editP)D.products=D.products.map(x=>x.id===editP?o:x);else D.products.unshift(o);editP=null;$("p_save").textContent="إضافة منتج";$("p_ok").textContent="";e.target.reset();$("p_img").value="";save()};
+$("fs").onsubmit=async e=>{e.preventDefault();const s=D.settings;s.siteName=$("s_name").value;s.tagline=$("s_tag").value;s.whatsapp=$("s_wa").value;s.color=$("s_color").value;
+ if($("s_key").value){s.adminHash=await sha($("s_key").value);$("s_key").value="";alert("تبدل المفتاح. حمّل data.json وارفعو.")}save()};
+$("dl").onclick=async()=>{const dl=(t,n,m)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()};
+ try{const r=await fetch(location.href.split("#")[0]);let t=await r.text();if(!/const EMBED=/.test(t))throw 0;t=t.replace(/const EMBED=\{[\s\S]*?\};\nD=JSON/,()=>"const EMBED="+JSON.stringify(D,null,1)+";\nD=JSON");dl(t,"index.html","text/html")}
+ catch(e){dl("const EMBED="+JSON.stringify(D,null,1)+";","embed-data.txt","text/plain");alert("نزّلت ليك البيانات. دير النشر من GitHub باش يخدم التحميل الكامل.")}};
+$("logout").onclick=()=>{sessionStorage.removeItem("adm");localStorage.removeItem("draft");location.reload()};
+const openLogin=e=>{e.preventDefault();$("modal").style.display="flex";$("key").focus()};$("adminLink").onclick=openLogin;$("adminBtn").onclick=openLogin;
+$("cancel").onclick=()=>$("modal").style.display="none";
+$("ok").onclick=async()=>{if(await sha($("key").value)===(D.settings.adminHash||DEF_HASH)){sessionStorage.setItem("adm","1");location.reload()}else alert("المفتاح غلط")};
+load();
+</script>
+</body>
+</html>
